@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Http\Controllers\Controller;
 use App\Models\Page;
+use App\Support\AboutPageContent;
 use App\Support\HomeHeroSlides;
 use App\Support\PageBlueprint;
 use App\Support\RichText;
@@ -56,6 +57,10 @@ class PageController extends Controller
             $content['hero_slides'] = app(HomeHeroSlides::class)->resolve($content);
         }
 
+        if ($page->slug === 'about') {
+            $content['team_members'] = app(AboutPageContent::class)->members($content);
+        }
+
         $previewUrl = $blueprint->publicUrl($page->slug);
 
         return view('admin.pages.edit', [
@@ -70,7 +75,7 @@ class PageController extends Controller
 
     public function update(Request $request, Page $page, PageBlueprint $blueprint, HomeHeroSlides $heroSlides): RedirectResponse|JsonResponse
     {
-        $validated = $this->validatedPayload($request, $page, $blueprint, $heroSlides);
+        $validated = $this->validatedPayload($request, $page, $blueprint, $heroSlides, app(AboutPageContent::class));
 
         $page->update([
             'title' => $validated['title'],
@@ -98,7 +103,7 @@ class PageController extends Controller
     /**
      * @return array{title: string, seo_title?: string|null, seo_description?: string|null, seo_keywords?: string|null, hero_image?: string|null, content?: array<string, mixed>}
      */
-    private function validatedPayload(Request $request, Page $page, PageBlueprint $blueprint, HomeHeroSlides $heroSlides): array
+    private function validatedPayload(Request $request, Page $page, PageBlueprint $blueprint, HomeHeroSlides $heroSlides, AboutPageContent $aboutPage): array
     {
         $defaults = $blueprint->defaultContent($page->slug);
         $allowedKeys = array_keys($defaults);
@@ -120,6 +125,18 @@ class PageController extends Controller
         $fieldTypes = $this->fieldTypesFor($page->slug, $blueprint);
 
         foreach ($allowedKeys as $key) {
+            if ($key === 'team_members') {
+                $rules['content.team_members'] = ['nullable', 'array'];
+                $rules['content.team_members.*'] = ['nullable', 'array'];
+                $rules['content.team_members.*.name'] = ['nullable', 'string', 'max:160'];
+                $rules['content.team_members.*.role'] = ['nullable', 'string', 'max:180'];
+                $rules['content.team_members.*.photo'] = ['nullable', 'string', 'max:1000'];
+                $rules['content.team_members.*.position'] = ['nullable', 'string', 'max:40'];
+                $rules['content.team_members.*.bio'] = ['nullable', 'string', 'max:20000'];
+
+                continue;
+            }
+
             if ($key === 'hero_slides') {
                 $rules['content.hero_slides'] = ['nullable', 'array'];
                 $rules['content.hero_slides.*'] = ['nullable', 'array'];
@@ -150,6 +167,14 @@ class PageController extends Controller
         $content = [];
 
         foreach ($allowedKeys as $key) {
+            if ($key === 'team_members') {
+                $content[$key] = array_key_exists($key, $incoming)
+                    ? $aboutPage->sanitize($incoming[$key] ?? [])
+                    : $aboutPage->members((array) $page->content);
+
+                continue;
+            }
+
             if ($key === 'hero_slides') {
                 $content[$key] = $heroSlides->sanitizeIncoming($incoming[$key] ?? []);
 

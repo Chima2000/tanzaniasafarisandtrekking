@@ -273,7 +273,7 @@
 
         const target = document.querySelector(slider.dataset.target);
         if (!target) return;
-        const wrap = slider.closest('.cms-field, .cms-hero-slide');
+        const wrap = slider.closest('.cms-field, .cms-hero-slide, .cms-team-member');
         const x = wrap?.querySelector('.cms-position-x')?.value ?? '50';
         const y = wrap?.querySelector('.cms-position-y')?.value ?? '50';
         const value = `${x}% ${y}%`;
@@ -464,6 +464,74 @@
         });
 
         list?.querySelectorAll('[data-hero-slide]').forEach(syncSlideTypeUi);
+    }
+
+    const teamRoot = form.querySelector('[data-cms-team-members]');
+    if (teamRoot) {
+        const list = teamRoot.querySelector('[data-team-members-list]');
+        const template = teamRoot.querySelector('[data-team-member-template]');
+
+        const renumberMembers = () => {
+            list.querySelectorAll('[data-team-member]').forEach((member, index) => {
+                member.querySelector('[data-team-member-number]')?.replaceChildren(document.createTextNode(String(index + 1)));
+                member.querySelectorAll('[name^="content[team_members]"]').forEach((input) => {
+                    input.name = input.name.replace(/content\[team_members\]\[(?:\d+|__INDEX__)\]/, `content[team_members][${index}]`);
+                });
+                member.querySelectorAll('[id^="team_member_"]').forEach((el) => {
+                    el.id = el.id.replace(/team_member_(?:\d+|__INDEX__)/, `team_member_${index}`);
+                });
+                member.querySelectorAll('[data-target^="#team_member_"]').forEach((el) => {
+                    el.dataset.target = el.dataset.target.replace(/#team_member_(?:\d+|__INDEX__)/, `#team_member_${index}`);
+                });
+                member.querySelectorAll('[data-preview-for^="team_member_"]').forEach((el) => {
+                    el.dataset.previewFor = el.dataset.previewFor.replace(/team_member_(?:\d+|__INDEX__)/, `team_member_${index}`);
+                });
+                member.querySelectorAll('[data-label-for^="team_member_"]').forEach((el) => {
+                    el.dataset.labelFor = el.dataset.labelFor.replace(/team_member_(?:\d+|__INDEX__)/, `team_member_${index}`);
+                });
+                member.querySelectorAll('label[for^="team_member_"]').forEach((el) => {
+                    el.htmlFor = el.htmlFor.replace(/team_member_(?:\d+|__INDEX__)/, `team_member_${index}`);
+                });
+            });
+        };
+
+        teamRoot.querySelector('[data-team-member-add]')?.addEventListener('click', () => {
+            const html = template.innerHTML.replaceAll('__INDEX__', String(list.querySelectorAll('[data-team-member]').length));
+            list.insertAdjacentHTML('beforeend', html);
+            renumberMembers();
+            queueSave('about-team');
+        });
+
+        list?.addEventListener('click', (event) => {
+            const member = event.target.closest('[data-team-member]');
+            if (!member) {
+                return;
+            }
+
+            if (event.target.closest('[data-team-member-remove]')) {
+                member.remove();
+                renumberMembers();
+                queueSave('about-team');
+            }
+
+            if (event.target.closest('[data-team-member-up]')) {
+                const previous = member.previousElementSibling;
+                if (previous) {
+                    list.insertBefore(member, previous);
+                    renumberMembers();
+                    queueSave('about-team');
+                }
+            }
+
+            if (event.target.closest('[data-team-member-down]')) {
+                const next = member.nextElementSibling;
+                if (next) {
+                    list.insertBefore(next, member);
+                    renumberMembers();
+                    queueSave('about-team');
+                }
+            }
+        });
     }
 
     document.querySelectorAll('[data-cms-focus-section]').forEach((button) => {

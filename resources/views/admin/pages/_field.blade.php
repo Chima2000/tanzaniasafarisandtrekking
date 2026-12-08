@@ -7,11 +7,17 @@
 @endphp
 
 <div class="mb-3 cms-field" data-cms-field-key="{{ $fieldKey }}" data-cms-section="{{ $sectionId }}">
-    @if ($fieldType !== 'hero_slides')
+    @if (! in_array($fieldType, ['hero_slides', 'team_members'], true))
         <label class="form-label" for="{{ $fieldId }}">{{ $field['label'] }}</label>
     @endif
 
-    @if ($fieldType === 'hero_slides')
+    @if ($fieldType === 'team_members')
+        @include('admin.pages._team_members_field', [
+            'field' => $field,
+            'sectionId' => $sectionId,
+            'value' => is_array($value) ? $value : [],
+        ])
+    @elseif ($fieldType === 'hero_slides')
         @include('admin.pages._hero_slides_field', [
             'field' => $field,
             'content' => $content,

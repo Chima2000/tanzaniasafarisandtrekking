@@ -231,6 +231,19 @@ class PageBlueprint
                             ['key' => 'image_3_position', 'label' => 'Image 3 position', 'type' => 'position'],
                             ['key' => 'image_4', 'label' => 'Image 4', 'type' => 'image'],
                             ['key' => 'image_4_position', 'label' => 'Image 4 position', 'type' => 'position'],
+                            ['key' => 'banner_title', 'label' => 'Banner title', 'type' => 'text'],
+                        ],
+                    ],
+                    [
+                        'id' => 'about-founder',
+                        'label' => 'Founder',
+                        'fields' => [
+                            ['key' => 'founder_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'founder_name', 'label' => 'Name', 'type' => 'text'],
+                            ['key' => 'founder_role', 'label' => 'Role', 'type' => 'text'],
+                            ['key' => 'founder_bio', 'label' => 'Biography', 'type' => 'richtext', 'rows' => 8],
+                            ['key' => 'founder_image', 'label' => 'Photo', 'type' => 'image'],
+                            ['key' => 'founder_image_position', 'label' => 'Photo position', 'type' => 'position'],
                         ],
                     ],
                     [
@@ -240,10 +253,15 @@ class PageBlueprint
                             ['key' => 'mission_subtitle', 'label' => 'Section subtitle', 'type' => 'text'],
                             ['key' => 'mission_heading', 'label' => 'Section heading', 'type' => 'text'],
                             ['key' => 'mission_intro', 'label' => 'Section intro', 'type' => 'richtext', 'rows' => 2],
+                            ['key' => 'mission_label', 'label' => 'Mission label', 'type' => 'text'],
                             ['key' => 'mission_title', 'label' => 'Mission title', 'type' => 'text'],
                             ['key' => 'mission_body', 'label' => 'Mission body', 'type' => 'richtext', 'rows' => 4],
+                            ['key' => 'mission_note', 'label' => 'Mission note', 'type' => 'richtext', 'rows' => 3],
+                            ['key' => 'mission_points', 'label' => 'Mission points', 'type' => 'textarea', 'rows' => 4, 'hint' => 'One point per line.'],
+                            ['key' => 'vision_label', 'label' => 'Vision label', 'type' => 'text'],
                             ['key' => 'vision_title', 'label' => 'Vision title', 'type' => 'text'],
                             ['key' => 'vision_body', 'label' => 'Vision body', 'type' => 'richtext', 'rows' => 4],
+                            ['key' => 'vision_points', 'label' => 'Vision points', 'type' => 'textarea', 'rows' => 4, 'hint' => 'One point per line.'],
                         ],
                     ],
                     [
@@ -255,6 +273,101 @@ class PageBlueprint
                             ['key' => 'story_body_1', 'label' => 'Paragraph 1', 'type' => 'richtext', 'rows' => 3],
                             ['key' => 'story_body_2', 'label' => 'Paragraph 2', 'type' => 'richtext', 'rows' => 3],
                             ['key' => 'story_body_3', 'label' => 'Paragraph 3', 'type' => 'richtext', 'rows' => 3],
+                            ['key' => 'story_fact_1_label', 'label' => 'Fact 1 label', 'type' => 'text'],
+                            ['key' => 'story_fact_1_value', 'label' => 'Fact 1 value', 'type' => 'text'],
+                            ['key' => 'story_fact_2_label', 'label' => 'Fact 2 label', 'type' => 'text'],
+                            ['key' => 'story_fact_2_value', 'label' => 'Fact 2 value', 'type' => 'text'],
+                            ['key' => 'story_fact_3_label', 'label' => 'Fact 3 label', 'type' => 'text'],
+                            ['key' => 'story_fact_3_value', 'label' => 'Fact 3 value', 'type' => 'text'],
+                            ['key' => 'story_image', 'label' => 'Side image', 'type' => 'image'],
+                            ['key' => 'story_image_position', 'label' => 'Side image position', 'type' => 'position'],
+                            ['key' => 'story_image_alt', 'label' => 'Side image alt text', 'type' => 'text'],
+                        ],
+                    ],
+                    [
+                        'id' => 'about-team',
+                        'label' => 'Team',
+                        'fields' => [
+                            ['key' => 'team_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'team_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'team_intro', 'label' => 'Intro', 'type' => 'richtext', 'rows' => 3],
+                            ['key' => 'team_button', 'label' => 'Read more button', 'type' => 'text'],
+                            ['key' => 'team_members', 'label' => 'Team members', 'type' => 'team_members'],
+                        ],
+                    ],
+                    [
+                        'id' => 'about-offers',
+                        'label' => 'What we offer',
+                        'fields' => array_merge([
+                            ['key' => 'offers_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'offers_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'offers_intro', 'label' => 'Intro', 'type' => 'richtext', 'rows' => 2],
+                        ], $this->cardFields('offer', 5, true)),
+                    ],
+                    [
+                        'id' => 'about-why',
+                        'label' => 'Why travel with us',
+                        'fields' => array_merge([
+                            ['key' => 'why_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'why_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'why_intro', 'label' => 'Intro', 'type' => 'richtext', 'rows' => 2],
+                        ], $this->cardFields('why', 4, false)),
+                    ],
+                    [
+                        'id' => 'about-values',
+                        'label' => 'Values',
+                        'fields' => array_merge([
+                            ['key' => 'values_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'values_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'values_intro', 'label' => 'Intro', 'type' => 'richtext', 'rows' => 2],
+                        ], $this->cardFields('value', 4, false)),
+                    ],
+                    [
+                        'id' => 'about-stats',
+                        'label' => 'Stats',
+                        'fields' => [
+                            ['key' => 'stat_1_label', 'label' => 'Stat 1 label', 'type' => 'text', 'hint' => 'The number is the live package count.'],
+                            ['key' => 'stat_1_suffix', 'label' => 'Stat 1 suffix', 'type' => 'text'],
+                            ['key' => 'stat_2_label', 'label' => 'Stat 2 label', 'type' => 'text', 'hint' => 'The number is the live destination count.'],
+                            ['key' => 'stat_2_suffix', 'label' => 'Stat 2 suffix', 'type' => 'text'],
+                            ['key' => 'stat_3_count', 'label' => 'Stat 3 number', 'type' => 'text'],
+                            ['key' => 'stat_3_suffix', 'label' => 'Stat 3 suffix', 'type' => 'text'],
+                            ['key' => 'stat_3_label', 'label' => 'Stat 3 label', 'type' => 'text'],
+                            ['key' => 'stat_4_count', 'label' => 'Stat 4 number', 'type' => 'text'],
+                            ['key' => 'stat_4_suffix', 'label' => 'Stat 4 suffix', 'type' => 'text'],
+                            ['key' => 'stat_4_label', 'label' => 'Stat 4 label', 'type' => 'text'],
+                        ],
+                    ],
+                    [
+                        'id' => 'about-process',
+                        'label' => 'How booking works',
+                        'fields' => array_merge([
+                            ['key' => 'process_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'process_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'process_intro', 'label' => 'Intro', 'type' => 'richtext', 'rows' => 2],
+                        ], $this->cardFields('process', 4, false)),
+                    ],
+                    [
+                        'id' => 'about-promise',
+                        'label' => 'Our promise',
+                        'fields' => [
+                            ['key' => 'promise_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'promise_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'promise_body', 'label' => 'Body', 'type' => 'richtext', 'rows' => 3],
+                            ['key' => 'promise_close', 'label' => 'Closing line', 'type' => 'text'],
+                        ],
+                    ],
+                    [
+                        'id' => 'about-cta',
+                        'label' => 'Closing call to action',
+                        'fields' => [
+                            ['key' => 'cta_subtitle', 'label' => 'Subtitle', 'type' => 'text'],
+                            ['key' => 'cta_heading', 'label' => 'Heading', 'type' => 'text'],
+                            ['key' => 'cta_body', 'label' => 'Body', 'type' => 'richtext', 'rows' => 3],
+                            ['key' => 'cta_primary_label', 'label' => 'Primary button', 'type' => 'text'],
+                            ['key' => 'cta_secondary_label', 'label' => 'Contact button', 'type' => 'text'],
+                            ['key' => 'cta_book_label', 'label' => 'Book button', 'type' => 'text'],
+                            ['key' => 'cta_image', 'label' => 'Background image', 'type' => 'image'],
                         ],
                     ],
                 ],
@@ -353,6 +466,27 @@ class PageBlueprint
     }
 
     /**
+     * @return list<array<string, mixed>>
+     */
+    private function cardFields(string $prefix, int $count, bool $withMedia): array
+    {
+        $fields = [];
+
+        for ($index = 1; $index <= $count; $index++) {
+            $fields[] = ['key' => "{$prefix}_{$index}_title", 'label' => "Card {$index} title", 'type' => 'text'];
+            $fields[] = ['key' => "{$prefix}_{$index}_body", 'label' => "Card {$index} body", 'type' => 'richtext', 'rows' => 3];
+
+            if ($withMedia) {
+                $fields[] = ['key' => "{$prefix}_{$index}_image", 'label' => "Card {$index} image", 'type' => 'image'];
+                $fields[] = ['key' => "{$prefix}_{$index}_link_label", 'label' => "Card {$index} link label", 'type' => 'text'];
+                $fields[] = ['key' => "{$prefix}_{$index}_url", 'label' => "Card {$index} link URL", 'type' => 'text'];
+            }
+        }
+
+        return $fields;
+    }
+
+    /**
      * @return array{title: string, public_route: string|null, sections: list<array{id: string, label: string, fields: list<array<string, mixed>>}>}|null
      */
     public function for(string $slug): ?array
@@ -383,6 +517,14 @@ class PageBlueprint
                     $content[$key] = is_array($defaults[$key] ?? null)
                         ? $defaults[$key]
                         : app(HomeHeroSlides::class)->defaultSlides();
+
+                    continue;
+                }
+
+                if ($type === 'team_members') {
+                    $content[$key] = is_array($defaults[$key] ?? null)
+                        ? $defaults[$key]
+                        : app(AboutPageContent::class)->defaultMembers();
 
                     continue;
                 }
@@ -513,37 +655,9 @@ class PageBlueprint
                 'title' => 'About Us',
                 'seo_title' => 'About Us | Tanzania Safaris and Trekking',
                 'seo_description' => 'Learn about Tanzania Safaris and Trekking, our local safari and Kilimanjaro team, and how we plan Northern Circuit journeys from Arusha.',
-                'content' => [
-                    'subtitle' => 'Tanzania Safaris and Trekking',
-                    'heading' => 'A Local Safari & Kilimanjaro Company Based in Arusha',
-                    'body' => 'Tanzania Safaris and Trekking is a locally run travel company specializing in Northern Circuit wildlife safaris, Mount Kilimanjaro climbs, day trips, and cultural experiences. From our base in Arusha we plan private and small-group itineraries with clear park days, trusted mountain crews, and practical trip support before you arrive.',
-                    'body_extra' => 'Whether you are planning a short Ngorongoro day, a classic Serengeti safari, or a multi-day Kilimanjaro route, we keep the process clear: route options, accommodation style, inclusions, and a day-by-day outline before you confirm.',
-                    'feature_one_title' => 'Local Planning Desk',
-                    'feature_one_body' => 'Itineraries are built around real park logistics, seasonal wildlife movement, and the pace that fits your group.',
-                    'feature_two_title' => 'Field Teams You Can Trust',
-                    'feature_two_body' => 'Safari guides and Kilimanjaro crews handle the day-to-day details so you can focus on the journey itself.',
-                    'cta_label' => 'Explore Packages',
-                    'image_1' => '',
-                    'image_1_position' => '50% 50%',
-                    'image_2' => '',
-                    'image_2_position' => '50% 50%',
-                    'image_3' => '',
-                    'image_3_position' => '50% 50%',
-                    'image_4' => '',
-                    'image_4_position' => '50% 50%',
-                    'mission_subtitle' => 'Mission & Vision',
-                    'mission_heading' => 'What Guides Our Work in Tanzania',
-                    'mission_intro' => 'We exist to make Tanzania travel practical, well paced, and locally grounded from first enquiry to final drop-off.',
-                    'mission_title' => 'Plan Tanzania trips that work on the ground',
-                    'mission_body' => 'Our mission is to design safari and Kilimanjaro journeys with honest timing, reliable transport, experienced guides, and inclusions that match what travelers actually need in the parks and on the mountain.',
-                    'vision_title' => 'Be a trusted Arusha partner for Africa travel',
-                    'vision_body' => 'We aim to be the company travelers return to for Tanzania wildlife, Kilimanjaro, and short regional add-ons because the planning felt straightforward and the field delivery matched the promise.',
-                    'story_subtitle' => 'Our Story',
-                    'story_heading' => 'Built Around Northern Tanzania Travel',
-                    'story_body_1' => 'Tanzania Safaris and Trekking grew from day-to-day work on the Northern Circuit: Tarangire game drives, Serengeti plains routes, Ngorongoro crater mornings, and Kilimanjaro departures from Moshi and Arusha. That field experience shapes how we write packages and advise clients.',
-                    'story_body_2' => 'Instead of selling one generic tour style, we help you choose the right format. Lodge or camping safari. Five-day Marangu or eight-day Lemosho. A one-day crater visit or a longer circuit that includes Lake Eyasi. The goal is a trip that fits your dates, fitness, and travel style.',
-                    'story_body_3' => 'Every enquiry is handled by people who understand park fees, gate timing, altitude pacing, and seasonal wildlife patterns. That local detail is what turns a brochure idea into a workable Tanzania itinerary.',
-                ],
+                'content' => array_merge((new AboutPageContent)->fields(), [
+                    'team_members' => (new AboutPageContent)->defaultMembers(),
+                ]),
             ],
             'contact' => [
                 'title' => 'Contact Us',
