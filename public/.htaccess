@@ -5,6 +5,13 @@
 
     RewriteEngine On
 
+    # One homepage URL. Direct requests for the front controller are duplicates.
+    RewriteCond %{THE_REQUEST} \s/+index\.php[\s?] [NC]
+    RewriteRule ^index\.php$ / [R=301,L]
+
+    # Template mail scripts should not be executed or indexed.
+    RewriteRule (^|/)sendemail\.php$ /contact [R=301,L]
+
     # Handle Authorization Header
     RewriteCond %{HTTP:Authorization} .
     RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
@@ -22,4 +29,11 @@
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ index.php [L]
+</IfModule>
+
+# Theme preview HTML is not a public page. Keep the assets, drop the documents from Google.
+<IfModule mod_headers.c>
+    <FilesMatch "\.html$">
+        Header set X-Robots-Tag "noindex, nofollow"
+    </FilesMatch>
 </IfModule>

@@ -43,7 +43,7 @@ class SitemapGenerator
             }
 
             $urls[] = [
-                'loc' => route($name),
+                'loc' => $name === 'home' ? rtrim(route($name), '/').'/' : route($name),
                 'changefreq' => 'weekly',
                 'priority' => $name === 'home' ? '1.0' : '0.7',
             ];

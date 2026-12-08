@@ -12,7 +12,8 @@
     $resolvedTitle = $page?->seo_title ?: ($pageSeo['title'] ?? $siteTitle);
     $resolvedDescription = $page?->seo_description ?: ($pageSeo['description'] ?? '');
     $resolvedKeywords = $page?->seo_keywords ?: ($pageSeo['keywords'] ?? '');
-    $canonicalUrl = request()->getSchemeAndHttpHost().request()->getPathInfo();
+    $canonicalUrl = preferred_canonical_url();
+    $robotsDirective = $indexableRobots ?? 'index, follow, max-image-preview:large, max-snippet:-1';
     $ogImage = $pageSeo['og_image'] ?? absolute_url(asset('logo/tanzania-safaris-and-trekking-logo.png'));
     $gtmId = \App\Support\PageSeo::gtmId($siteSettings ?? null);
     $ga4Id = \App\Support\PageSeo::ga4Id($siteSettings ?? null);
@@ -22,8 +23,8 @@
 <meta name="keywords" content="{{ $resolvedKeywords }}">
 <meta name="author" content="{{ $siteTitle }}">
 <meta name="publisher" content="{{ $siteTitle }}">
-<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="{{ $robotsDirective }}">
+<meta name="googlebot" content="{{ $robotsDirective }}">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="{{ $siteTitle }}">
 <meta property="og:title" content="{{ $resolvedTitle }}">

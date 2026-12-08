@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\EnsureUserIsAdmin;
+use App\Http\Middleware\NormalizeIndexableUrls;
 use App\Http\Middleware\PreventSearchIndexing;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -18,6 +19,8 @@ return Application::configure(basePath: dirname(__DIR__))
             'admin' => EnsureUserIsAdmin::class,
             'noindex' => PreventSearchIndexing::class,
         ]);
+
+        $middleware->append(NormalizeIndexableUrls::class);
 
         $middleware->redirectGuestsTo(function (Request $request) {
             return route('admin.login');

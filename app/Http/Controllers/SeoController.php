@@ -12,8 +12,13 @@ class SeoController extends Controller
         $host = request()->getSchemeAndHttpHost();
         $lines = [
             'User-agent: *',
-            'Allow: /',
-            'Disallow: /search/suggest/',
+            'Allow: /aventour/assets/',
+            'Disallow: /aventour/',
+            'Disallow: /aventourhtml-10/',
+            'Disallow: /panel-assets/',
+            'Disallow: /search',
+            'Disallow: /up',
+            'Disallow: /index.php',
             '',
             'Sitemap: '.$host.'/sitemap.xml',
         ];

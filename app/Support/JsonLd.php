@@ -705,7 +705,7 @@ class JsonLd
 
     private function currentUrl(): string
     {
-        return rtrim(url()->current(), '/');
+        return preferred_canonical_url();
     }
 
     private function absolute(?string $url): ?string

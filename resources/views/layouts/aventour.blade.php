@@ -20,7 +20,8 @@
     $resolvedTitle = $yieldText('title', $pageSeo['title']);
     $gtmId = \App\Support\PageSeo::gtmId($siteSettings ?? null);
     $ga4Id = \App\Support\PageSeo::ga4Id($siteSettings ?? null);
-    $canonicalUrl = $yieldText('canonical', request()->getSchemeAndHttpHost().request()->getPathInfo());
+    $canonicalUrl = $yieldText('canonical', preferred_canonical_url());
+    $robotsDirective = $yieldText('meta_robots', $indexableRobots ?? 'index, follow, max-image-preview:large, max-snippet:-1');
     $ogImage = $yieldText('og_image', $pageSeo['og_image'] ?? '');
 @endphp
 
@@ -42,8 +43,8 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta name="keywords" content="@yield('meta_keywords', $pageSeo['keywords'])">
 <meta name="author" content="{{ $siteTitle }}">
 <meta name="publisher" content="{{ $siteTitle }}">
-<meta name="robots" content="@yield('meta_robots', 'index, follow, max-image-preview:large, max-snippet:-1')">
-<meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1">
+<meta name="robots" content="{{ $robotsDirective }}">
+<meta name="googlebot" content="{{ $robotsDirective }}">
 <meta name="theme-color" content="#1f6b4f">
 <meta name="format-detection" content="telephone=no">
 <meta name="referrer" content="strict-origin-when-cross-origin">

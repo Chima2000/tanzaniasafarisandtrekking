@@ -113,6 +113,22 @@ if (! function_exists('absolute_url')) {
     }
 }
 
+if (! function_exists('preferred_canonical_url')) {
+    function preferred_canonical_url(?string $path = null): string
+    {
+        $origin = rtrim(request()->getSchemeAndHttpHost(), '/');
+        $path ??= '/'.ltrim(request()->path(), '/');
+        $path = explode('?', $path, 2)[0];
+        $path = '/'.ltrim($path, '/');
+
+        if ($path === '/') {
+            return $origin.'/';
+        }
+
+        return $origin.rtrim($path, '/');
+    }
+}
+
 if (! function_exists('admin_path')) {
     function admin_path(?string $suffix = null): string
     {

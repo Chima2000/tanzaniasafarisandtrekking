@@ -3,7 +3,6 @@
 @section('title', 'Page Not Found | Tanzania Safaris and Trekking')
 @section('meta_description', 'The page you requested could not be found. Explore safari packages, Kilimanjaro treks, or contact Tanzania Safaris and Trekking.')
 @section('meta_robots', 'noindex, follow')
-@section('canonical', url('/'))
 
 @section('content')
     @php

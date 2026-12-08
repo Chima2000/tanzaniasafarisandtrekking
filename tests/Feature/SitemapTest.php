@@ -19,7 +19,7 @@ it('serves an xml sitemap with core and content urls', function () {
     $response->assertOk();
     $response->assertHeader('content-type', 'application/xml; charset=UTF-8');
     $response->assertSee('<urlset', false);
-    $response->assertSee(route('home'), false);
+    $response->assertSee('<loc>'.rtrim(route('home'), '/').'/</loc>', false);
     $response->assertSee(route('packages.show', $package->slug), false);
     $response->assertSee(route('destinations.show', $destination->slug), false);
     $response->assertSee(route('blog.show', $post->slug), false);
