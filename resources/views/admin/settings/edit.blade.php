@@ -99,6 +99,10 @@
                                 <input type="url" class="form-control" id="twitter_url" name="twitter_url" value="{{ old('twitter_url', $settings['twitter_url']) }}">
                             </div>
                             <div class="col-md-6 mb-3">
+                                <label class="form-label" for="youtube_url">YouTube URL</label>
+                                <input type="url" class="form-control" id="youtube_url" name="youtube_url" value="{{ old('youtube_url', $settings['youtube_url'] ?? '') }}">
+                            </div>
+                            <div class="col-md-6 mb-3">
                                 <label class="form-label" for="whatsapp_url">WhatsApp URL</label>
                                 <input type="url" class="form-control" id="whatsapp_url" name="whatsapp_url" value="{{ old('whatsapp_url', $settings['whatsapp_url']) }}">
                             </div>

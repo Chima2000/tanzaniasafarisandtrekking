@@ -666,6 +666,233 @@
         height: min(70vh, 620px);
         object-fit: cover;
     }
+    .about-founder-grid {
+        display: grid;
+        grid-template-columns: minmax(260px, 0.78fr) minmax(0, 1.22fr);
+        gap: 48px;
+        align-items: center;
+    }
+    .about-founder-grid__photo {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 12px;
+    }
+    .about-founder-grid__photo img {
+        display: block;
+        width: 100%;
+        height: min(78vh, 680px);
+        object-fit: cover;
+        object-position: center 22%;
+    }
+    .about-founder-role {
+        margin: 8px 0 0;
+        font-size: 16px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: #8a6a3d;
+    }
+    .about-founder-grid__text {
+        display: grid;
+        gap: 16px;
+    }
+    .about-founder-grid__text p {
+        margin: 0;
+        line-height: 1.8;
+        color: #5a5a5a;
+    }
+    .about-team-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+    }
+    .about-team-card {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        background: #fff;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.04);
+    }
+    .about-team-card__photo {
+        margin: 0;
+        background: #ece7df;
+    }
+    .about-team-card__photo img {
+        display: block;
+        width: 100%;
+        height: 420px;
+        object-fit: cover;
+        object-position: center 35%;
+    }
+    .about-team-card__photo img.is-summit {
+        object-position: center 42%;
+    }
+    .about-team-card__photo img.is-portrait {
+        object-position: center 28%;
+    }
+    .about-team-card__photo img.is-trail {
+        object-position: center 14%;
+    }
+    .about-team-card__body {
+        display: grid;
+        gap: 12px;
+        padding: 24px 22px 28px;
+    }
+    .about-team-card__body h3 {
+        margin: 0;
+        font-size: 24px;
+        line-height: 1.25;
+    }
+    .about-team-card__role {
+        margin: 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8a6a3d;
+    }
+    .about-team-card__body p {
+        margin: 0;
+        line-height: 1.75;
+        color: #5a5a5a;
+    }
+    .about-team-card__more {
+        justify-self: start;
+        margin-top: 6px;
+        border: 0;
+        cursor: pointer;
+    }
+    .about-team-dialog {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: min(560px, calc(100vw - 32px));
+        max-height: min(86vh, 760px);
+        margin: 0;
+        padding: 42px 32px 32px;
+        border: 0;
+        border-radius: 18px;
+        background: #fff;
+        color: #222;
+        text-align: center;
+        overflow: auto;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+    }
+    .about-team-dialog::backdrop {
+        background: rgba(16, 16, 16, 0.66);
+    }
+    .about-team-dialog__close {
+        position: absolute;
+        top: 14px;
+        right: 14px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: 0;
+        border-radius: 50%;
+        background: #f4f1eb;
+        color: #222;
+        cursor: pointer;
+    }
+    .about-team-dialog__close i {
+        font-size: 14px;
+        line-height: 1;
+    }
+    .about-team-dialog__photo {
+        width: 138px;
+        height: 138px;
+        margin: 0 auto 18px;
+        border-radius: 50%;
+        overflow: hidden;
+        border: 4px solid #f7f4ef;
+        box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+    }
+    .about-team-dialog__photo img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 35%;
+    }
+    .about-team-dialog__photo img.is-summit {
+        object-position: center 42%;
+    }
+    .about-team-dialog__photo img.is-portrait {
+        object-position: center 28%;
+    }
+    .about-team-dialog__photo img.is-trail {
+        object-position: center 14%;
+    }
+    .about-team-dialog h3 {
+        margin: 0;
+        font-size: 28px;
+        line-height: 1.25;
+    }
+    .about-team-dialog__role {
+        margin: 8px 0 0;
+        font-size: 13px;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: #8a6a3d;
+    }
+    .about-team-dialog__bio {
+        display: grid;
+        gap: 14px;
+        margin-top: 22px;
+        text-align: left;
+    }
+    .about-team-dialog__bio p {
+        margin: 0;
+        line-height: 1.8;
+        color: #5a5a5a;
+    }
+    @media (max-width: 767px) {
+        .about-team-dialog {
+            padding: 48px 20px 24px;
+        }
+        .about-team-dialog h3 {
+            font-size: 24px;
+        }
+    }
+    .about-offers-grid {
+        display: grid;
+        grid-template-columns: repeat(6, minmax(0, 1fr));
+        gap: 24px;
+    }
+    .about-offers-grid > * {
+        grid-column: span 2;
+    }
+    .about-offers-grid > :nth-child(4) {
+        grid-column: 2 / span 2;
+    }
+    .about-offers-grid > :nth-child(5) {
+        grid-column: 4 / span 2;
+    }
+    .about-promise-banner {
+        padding: 56px 48px;
+        text-align: center;
+        background: #f7f4ef;
+        border-radius: 12px;
+    }
+    .about-promise-banner p {
+        max-width: 760px;
+        margin: 18px auto 0;
+        font-size: 18px;
+        line-height: 1.8;
+        color: #444;
+    }
+    .about-promise-banner__close {
+        font-weight: 700;
+        color: #222;
+    }
     .about-service-card,
     .about-why-card,
     .about-process-card {
@@ -781,7 +1008,29 @@
     .about-cta-banner .sec-title.light .sub-title span {
         color: #fff;
     }
+    @media (max-width: 1199px) {
+        .about-offers-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+        .about-offers-grid > *,
+        .about-offers-grid > :nth-child(4),
+        .about-offers-grid > :nth-child(5) {
+            grid-column: auto;
+        }
+        .about-team-grid {
+            grid-template-columns: 1fr;
+            max-width: 640px;
+            margin-inline: auto;
+        }
+    }
     @media (max-width: 991px) {
+        .about-founder-grid {
+            grid-template-columns: 1fr;
+            gap: 28px;
+        }
+        .about-founder-grid__photo img {
+            height: min(70vh, 520px);
+        }
         .about-story-grid {
             grid-template-columns: 1fr;
             gap: 28px;
@@ -801,6 +1050,22 @@
         }
         .about-cta-banner__content {
             padding: 40px 24px;
+        }
+        .about-promise-banner {
+            padding: 40px 24px;
+        }
+    }
+    @media (max-width: 767px) {
+        .about-offers-grid {
+            grid-template-columns: 1fr;
+        }
+        .about-offers-grid > *,
+        .about-offers-grid > :nth-child(4),
+        .about-offers-grid > :nth-child(5) {
+            grid-column: auto;
+        }
+        .about-team-card__photo img {
+            height: 420px;
         }
     }
 

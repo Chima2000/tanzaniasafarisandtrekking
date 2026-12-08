@@ -17,7 +17,7 @@ class UpdateSiteSettingsRequest extends FormRequest
     {
         $normalized = [];
 
-        foreach (['facebook_url', 'instagram_url', 'twitter_url', 'whatsapp_url', 'email', 'phone'] as $field) {
+        foreach (['facebook_url', 'instagram_url', 'twitter_url', 'youtube_url', 'whatsapp_url', 'email', 'phone'] as $field) {
             $value = $this->input($field);
             $normalized[$field] = is_string($value) && trim($value) === '' ? null : $value;
         }
@@ -42,6 +42,7 @@ class UpdateSiteSettingsRequest extends FormRequest
         $rules['facebook_url'] = ['nullable', 'url', 'max:500'];
         $rules['instagram_url'] = ['nullable', 'url', 'max:500'];
         $rules['twitter_url'] = ['nullable', 'url', 'max:500'];
+        $rules['youtube_url'] = ['nullable', 'url', 'max:500'];
         $rules['whatsapp_url'] = ['nullable', 'url', 'max:500'];
 
         return $rules;

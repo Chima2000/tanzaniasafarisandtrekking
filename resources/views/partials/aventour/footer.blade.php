@@ -94,6 +94,7 @@
                     $instagramUrl = ($siteSettings['instagram_url'] ?? '') !== '' ? $siteSettings['instagram_url'] : route('home');
                     $facebookUrl = ($siteSettings['facebook_url'] ?? '') !== '' ? $siteSettings['facebook_url'] : route('home');
                     $twitterUrl = ($siteSettings['twitter_url'] ?? '') !== '' ? $siteSettings['twitter_url'] : route('home');
+                    $youtubeUrl = ($siteSettings['youtube_url'] ?? '') !== '' ? $siteSettings['youtube_url'] : route('home');
                     $whatsappUrl = ($siteSettings['whatsapp_url'] ?? '') !== '' ? $siteSettings['whatsapp_url'] : route('home');
                 @endphp
                 <div class="col-lg-4 col-md-6 col-sm-12 info-column">
@@ -130,7 +131,7 @@
                 <div class="copyright"><p>&copy; <a href="{{ route('home') }}">{{ $siteSettings['company_name'] ?? 'Tanzania Safaris and Trekking' }}</a> {{ date('Y') }}, All rights reserved.</p></div>
                 <ul class="social-links">
                     <li><a href="{{ $instagramUrl }}" @if(($siteSettings['instagram_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-instagram-logo"></i></a></li>
-                    <li><a href="{{ route('home') }}"><i class="flaticon-youtube"></i></a></li>
+                    <li><a href="{{ $youtubeUrl }}" @if(($siteSettings['youtube_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-youtube"></i></a></li>
                     <li><a href="{{ $facebookUrl }}" @if(($siteSettings['facebook_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-facebook-app-symbol"></i></a></li>
                     <li><a href="{{ $twitterUrl }}" @if(($siteSettings['twitter_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-twitter"></i></a></li>
                     <li><a href="{{ $whatsappUrl }}" @if(($siteSettings['whatsapp_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-whatsapp"></i></a></li>

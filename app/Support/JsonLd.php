@@ -623,7 +623,7 @@ class JsonLd
     {
         $settings = $this->settings();
         $urls = [];
-        foreach (['facebook_url', 'instagram_url', 'twitter_url', 'whatsapp_url'] as $key) {
+        foreach (['facebook_url', 'instagram_url', 'twitter_url', 'youtube_url', 'whatsapp_url'] as $key) {
             if (filled($settings[$key] ?? null)) {
                 $urls[] = (string) $settings[$key];
             }

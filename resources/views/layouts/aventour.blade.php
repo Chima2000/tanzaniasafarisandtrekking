@@ -97,10 +97,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         @include('partials.aventour.award')
         @include('partials.aventour.reviews')
         @include('partials.aventour.footer')
-
-        <button class="scroll-top scroll-to-target" data-target="html">
-            <i class="flaticon-arrow-1"></i>
-        </button>
     </div>
 
     @include('partials.aventour.scripts')

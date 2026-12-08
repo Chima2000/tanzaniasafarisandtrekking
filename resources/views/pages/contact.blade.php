@@ -57,12 +57,26 @@
                             </div>
                             <div class="social-box">
                                 <h5>Social Connect</h5>
+                                @php
+                                    $contactSocials = [
+                                        ['key' => 'instagram_url', 'icon' => 'flaticon-instagram-logo', 'label' => 'Instagram'],
+                                        ['key' => 'youtube_url', 'icon' => 'flaticon-youtube', 'label' => 'YouTube'],
+                                        ['key' => 'facebook_url', 'icon' => 'flaticon-facebook-app-symbol', 'label' => 'Facebook'],
+                                        ['key' => 'twitter_url', 'icon' => 'flaticon-twitter', 'label' => 'X / Twitter'],
+                                        ['key' => 'whatsapp_url', 'icon' => 'flaticon-whatsapp', 'label' => 'WhatsApp'],
+                                    ];
+                                @endphp
                                 <ul class="social-links">
-                                    <li><a href="{{ route('home') }}"><i class="flaticon-instagram-logo"></i></a></li>
-                                    <li><a href="{{ route('home') }}"><i class="flaticon-youtube"></i></a></li>
-                                    <li><a href="{{ route('home') }}"><i class="flaticon-facebook-app-symbol"></i></a></li>
-                                    <li><a href="{{ route('home') }}"><i class="flaticon-twitter"></i></a></li>
-                                    <li><a href="{{ route('home') }}"><i class="flaticon-whatsapp"></i></a></li>
+                                    @foreach ($contactSocials as $social)
+                                        @php
+                                            $socialUrl = $siteSettings[$social['key']] ?? '';
+                                        @endphp
+                                        <li>
+                                            <a href="{{ $socialUrl !== '' ? $socialUrl : route('home') }}" aria-label="{{ $social['label'] }}" @if ($socialUrl !== '') target="_blank" rel="noopener" @endif>
+                                                <i class="{{ $social['icon'] }}"></i>
+                                            </a>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>

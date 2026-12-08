@@ -25,6 +25,7 @@ class SiteSettings
             'facebook_url' => '',
             'instagram_url' => '',
             'twitter_url' => '',
+            'youtube_url' => '',
             'whatsapp_url' => '',
             'footer_about' => 'Expert-led safaris and Kilimanjaro treks across Tanzania.',
             'default_meta_title' => 'Tanzania Safaris and Trekking',

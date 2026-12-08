@@ -1,5 +1,6 @@
 <?php
 
+use App\Models\Page;
 use App\Models\User;
 use App\Models\WhatsappContact;
 use App\Models\WhatsappSetting;
@@ -120,6 +121,72 @@ it('shows the button across the public site admin and login when all pages is en
         ->assertOk()
         ->assertSee('data-wa-dock', false)
         ->assertSee('https://wa.me/255749719998?text=Hello%20team', false);
+});
+
+it('keeps the whole-site choice on pages that also load a managed page record', function () {
+    $admin = User::factory()->admin()->create();
+
+    $home = Page::query()->create([
+        'slug' => 'home',
+        'title' => 'Home',
+        'is_published' => true,
+    ]);
+
+    Page::query()->create([
+        'slug' => 'contact',
+        'title' => 'Contact',
+        'is_published' => true,
+    ]);
+
+    $this->actingAs($admin)
+        ->post(route('admin.whatsapp.update'), whatsappPayload([
+            'show_on_all_pages' => '1',
+            'pages' => [],
+        ]))
+        ->assertRedirect(route('admin.whatsapp.edit'));
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-wa-dock', false);
+
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('data-wa-dock', false);
+
+    $this->actingAs($admin)
+        ->get(route('admin.pages.edit', $home))
+        ->assertOk()
+        ->assertSee('data-wa-dock', false);
+});
+
+it('still limits the button to selected pages when a managed page record exists', function () {
+    $admin = User::factory()->admin()->create();
+
+    Page::query()->create([
+        'slug' => 'home',
+        'title' => 'Home',
+        'is_published' => true,
+    ]);
+
+    Page::query()->create([
+        'slug' => 'contact',
+        'title' => 'Contact',
+        'is_published' => true,
+    ]);
+
+    $this->actingAs($admin)
+        ->post(route('admin.whatsapp.update'), whatsappPayload([
+            'show_on_all_pages' => '0',
+            'pages' => ['home'],
+        ]));
+
+    $this->get(route('home'))
+        ->assertOk()
+        ->assertSee('data-wa-dock', false);
+
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertDontSee('data-wa-dock', false);
 });
 
 it('hides the button after the number is removed', function () {

@@ -1,6 +1,8 @@
 @extends('layouts.aventour')
 
 @php
+    $packagePhone = $siteSettings['phone'] ?? app(\App\Support\SiteSettings::class)->get('phone');
+    $packagePhoneHref = 'tel:'.preg_replace('/\s+/', '', $packagePhone);
     $packageSeoTitle = $package['seo_title'] ?? site_title($package['name']);
     $packageSeoDescription = $package['seo_description']
         ?? truncate_meta(strip_tags((string) ($package['overview'] ?? '')))
@@ -367,7 +369,7 @@
                                     <div class="icon-box"><img src="/aventour/assets/images/icons/icon-73.png" alt=""></div>
                                     <div class="inner">
                                         <span class="text">Still deciding where to travel?</span>
-                                        <a href="tel:+255769079298">+255 769 079 298</a>
+                                        <a href="{{ $packagePhoneHref }}">{{ $packagePhone }}</a>
                                     </div>
                                 </div>
                             </div>

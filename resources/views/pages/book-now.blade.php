@@ -9,6 +9,9 @@
 
 @section('content')
 @php
+    $bookPhone = $siteSettings['phone'] ?? app(\App\Support\SiteSettings::class)->get('phone');
+    $bookEmail = $siteSettings['email'] ?? app(\App\Support\SiteSettings::class)->get('email');
+    $bookPhoneHref = 'tel:'.preg_replace('/\s+/', '', $bookPhone);
     $plannerStartStep = 1;
     if ($errors->any()) {
         $plannerStartStep = match (true) {
@@ -80,14 +83,14 @@
                             <div class="single-item">
                                 <div class="inner">
                                     <h5>Talk to Us</h5>
-                                    <p><a href="tel:+255769079298">+255 769 079 298</a></p>
+                                    <p><a href="{{ $bookPhoneHref }}">{{ $bookPhone }}</a></p>
                                 </div>
                                 <div class="icon-box"><img src="/aventour/assets/images/icons/icon-80.png" alt=""></div>
                             </div>
                             <div class="single-item">
                                 <div class="inner">
                                     <h5>Message Us</h5>
-                                    <p><a href="mailto:info@tanzaniasafarisandtrekking.com">info@tanzaniasafarisandtrekking.com</a></p>
+                                    <p><a href="mailto:{{ $bookEmail }}">{{ $bookEmail }}</a></p>
                                 </div>
                                 <div class="icon-box"><img src="/aventour/assets/images/icons/icon-81.png" alt=""></div>
                             </div>
@@ -127,7 +130,7 @@
                                 <div class="icon-box"><img src="/aventour/assets/images/icons/icon-73.png" alt=""></div>
                                 <div class="inner">
                                     <span class="text">Talk to us</span>
-                                    <a href="tel:+255769079298">+255 769 079 298</a>
+                                    <a href="{{ $bookPhoneHref }}">{{ $bookPhone }}</a>
                                 </div>
                             </div>
                         </div>

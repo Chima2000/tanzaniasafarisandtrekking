@@ -1,6 +1,6 @@
 @php
     $whatsapp = \App\Models\WhatsappSetting::current();
-    $whatsappPage = $page ?? \App\Models\WhatsappSetting::pageKey();
+    $whatsappPage = \App\Models\WhatsappSetting::pageKey();
 @endphp
 
 @if ($whatsapp->visibleOn($whatsappPage))

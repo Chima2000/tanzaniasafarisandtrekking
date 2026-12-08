@@ -262,34 +262,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- main-header end -->
 
 
-        <!-- Mobile Menu  -->
-        <div class="mobile-menu">
-            <div class="menu-backdrop"></div>
-            <div class="close-btn"><i class="fas fa-times"></i></div>
-            
-            <nav class="menu-box">
-                <div class="nav-logo">@include('partials.aventour.brand-logo', ['logoVariant' => 'white'])</div>
-                <div class="menu-outer"><!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header--></div>
-                <div class="contact-info">
-                    <h4>Contact Info</h4>
-                    <ul>
-                        <li>Arusha & Moshi, Tanzania</li>
-                        <li><a href="tel:+255769079298">+255 769 079 298</a></li>
-                        <li><a href="mailto:info@tanzaniasafarisandtrekking.com">info@tanzaniasafarisandtrekking.com</a></li>
-                    </ul>
-                </div>
-                <div class="social-links">
-                    <ul class="clearfix">
-                        <li><a href="{{ url('/') }}"><span class="fab fa-twitter"></span></a></li>
-                        <li><a href="{{ url('/') }}"><span class="fab fa-facebook-square"></span></a></li>
-                        <li><a href="{{ url('/') }}"><span class="fab fa-pinterest-p"></span></a></li>
-                        <li><a href="{{ url('/') }}"><span class="fab fa-instagram"></span></a></li>
-                        <li><a href="{{ url('/') }}"><span class="fab fa-youtube"></span></a></li>
-                    </ul>
-                </div>
-            </nav>
-        </div>
-        <!-- End Mobile Menu -->
+        @include('partials.aventour.mobile-menu')
 
 
         @php
@@ -874,7 +847,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
                         <div class="copyright"><p>&copy; <a href="{{ url('/') }}">{{ $siteSettings['company_name'] ?? 'Tanzania Safaris and Trekking' }}</a> {{ date('Y') }}, All rights reserved.</p></div>
                         <ul class="social-links">
                             <li><a href="{{ ($siteSettings['instagram_url'] ?? '') !== '' ? $siteSettings['instagram_url'] : url('/') }}" @if(($siteSettings['instagram_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-instagram-logo"></i></a></li>
-                            <li><a href="{{ url('/') }}"><i class="flaticon-youtube"></i></a></li>
+                            <li><a href="{{ ($siteSettings['youtube_url'] ?? '') !== '' ? $siteSettings['youtube_url'] : url('/') }}" @if(($siteSettings['youtube_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-youtube"></i></a></li>
                             <li><a href="{{ ($siteSettings['facebook_url'] ?? '') !== '' ? $siteSettings['facebook_url'] : url('/') }}" @if(($siteSettings['facebook_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-facebook-app-symbol"></i></a></li>
                             <li><a href="{{ ($siteSettings['twitter_url'] ?? '') !== '' ? $siteSettings['twitter_url'] : url('/') }}" @if(($siteSettings['twitter_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-twitter"></i></a></li>
                             <li><a href="{{ ($siteSettings['whatsapp_url'] ?? '') !== '' ? $siteSettings['whatsapp_url'] : url('/') }}" @if(($siteSettings['whatsapp_url'] ?? '') !== '') target="_blank" rel="noopener" @endif><i class="flaticon-whatsapp"></i></a></li>
@@ -912,11 +885,6 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
         <!-- main-footer end -->
 
 
-        <!-- scroll to top -->
-        <button class="scroll-top scroll-to-target" data-target="html">
-            <i class="flaticon-arrow-1"></i>
-        </button>
-        
     </div>
 
 

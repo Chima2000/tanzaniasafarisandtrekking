@@ -33,7 +33,8 @@ it('lets an admin update website contact settings used on the public site', func
             'hero_subtitle' => 'Plan with local guides',
             'facebook_url' => 'https://facebook.com/example',
             'instagram_url' => 'https://instagram.com/example',
-            'twitter_url' => '',
+            'twitter_url' => 'https://x.com/example',
+            'youtube_url' => 'https://youtube.com/example',
             'whatsapp_url' => '',
         ])
         ->assertRedirect(route('admin.settings.edit'))
@@ -46,5 +47,22 @@ it('lets an admin update website contact settings used on the public site', func
         ->assertOk()
         ->assertSee('+255 700 111 222', false)
         ->assertSee('hello@example.com', false)
-        ->assertSeeText('Safari experts in Northern Tanzania');
+        ->assertSeeText('Safari experts in Northern Tanzania')
+        ->assertSeeInOrder([
+            'Contact Info',
+            'Moshi, Tanzania',
+            'tel:+255700111222',
+            'mailto:hello@example.com',
+            'https://x.com/example',
+            'https://facebook.com/example',
+            'https://instagram.com/example',
+            'https://youtube.com/example',
+        ], false)
+        ->assertDontSee('tel:+255769079298', false);
+
+    $this->get(route('contact'))
+        ->assertOk()
+        ->assertSee('https://facebook.com/example', false)
+        ->assertSee('https://youtube.com/example', false)
+        ->assertDontSee('tel:+255769079298', false);
 });
